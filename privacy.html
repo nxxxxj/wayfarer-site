@@ -64,6 +64,7 @@
     <a href="/pricing.html">Pricing</a>
     <a href="/privacy.html">Privacy</a>
     <a href="/terms.html">Terms</a>
+    <a href="/rules">Rules</a>
     <a href="/support.html">Support</a>
   </nav>
 </div>
@@ -71,49 +72,63 @@
   <div class="brand"><a href="/"><img class="seal" src="media/seal.png" alt="" width="64" height="64"><span class="mark">Wayfarer</span></a></div>
 
   <h1>Privacy Policy</h1>
-  <div class="date">Effective 11 November 2026</div>
+  <div class="date">Effective with Wayfarer 1.0.5, December 2026</div>
 
   <div class="plain">
-    <p style="margin-bottom:0">The short version: your photos never leave your phone unless you choose to share them. Wayfarer has no accounts, no analytics, no adverts, and no servers that hold anything about you. We could not look at your photos if we wanted to. We do not want to.</p>
+    <p>The short version: your photos never leave your phone unless you choose to share or publish them. If you never publish a journey to the web, everything stays private: on your phone, with no sign-up, no analytics, no adverts, and nothing about you held by us.</p>
+    <p style="margin-bottom:0">If you do publish, that journey goes on the internet as a private page: it is not listed anywhere and search engines are kept out. Private does not mean secured. There is no password, and anyone who has the link can open it. We hold that page, for you, until you take it down.</p>
   </div>
 
   <h2>What Wayfarer reads on your device</h2>
-  <p>Wayfarer asks for access to your photo library. It reads your photos and the details stored inside them — the date and the location where each was taken — to build your map. All of this happens on your phone. Nothing in your library is uploaded anywhere. You can give Wayfarer your whole library or only the photos you pick; it works either way.</p>
+  <p>Wayfarer asks for access to your photo library. It reads your photos and the details stored inside them — the date and the place each was taken — to build your map. All of this happens on your phone. You can give Wayfarer your whole library or only the photos you pick; it works either way. Wayfarer does not read your phone's own location, and it does not ask for your contacts.</p>
 
-  <h2>What leaves your device, and why</h2>
-  <p>Four narrow things cross the internet, each to make a feature work. None carries your name, your photos, or any account, because there is no account.</p>
+  <h2>What leaves your device to make the app work</h2>
+  <p>Four narrow things cross the internet, each to make a feature work. None carries your name, your photos, or any account.</p>
   <ul>
-    <li><strong>Map tiles.</strong> The map itself is drawn by Mapbox. Showing a map means requesting the tiles for the area on screen, which, like any internet request, includes your IP address. Mapbox's usage telemetry is switched off in Wayfarer.</li>
-    <li><strong>Place names.</strong> To caption a place ("Fatih, Türkiye"), the coordinates of a photo cluster are sent to Mapbox's geocoding service, and to Apple's, for the name of the city. Coordinates only. The names are then kept on your device.</li>
-    <li><strong>Weather.</strong> To show the conditions around a photograph, its date and coordinates are sent to Visual Crossing, a weather service. Nothing else is sent. Wayfarer keeps a copy of each answer in a small store of its own, filed by map area and day — never by you or your device — so the same place and day is not asked twice.</li>
-    <li><strong>Routes.</strong> When you add transit to a journey, the coordinates of two stops are sent to Mapbox's directions service to draw the route between them.</li>
+    <li><strong>Map tiles.</strong> The map is Wayfarer's own, drawn from OpenStreetMap data and served from our map server on Cloudflare. Showing a map means asking for the tiles of the area on screen, which, like any internet request, includes your IP address. We do not log or store these requests. On Wi-Fi, Wayfarer also saves the maps of the places in your photos onto your phone, so they open quickly.</li>
+    <li><strong>Place names.</strong> To caption a place ("Fatih, Türkiye"), the position of a photo, rounded to about 100 metres, is sent to Apple's place-name service. If you search for a place on the Locate screen, the words you type and the rough area of the map go to Apple too. The names are then kept on your device.</li>
+    <li><strong>Weather.</strong> To show the conditions around a photograph, its date, time and position are sent to Visual Crossing, a weather service. Nothing else is sent. Wayfarer keeps a copy of each answer in a small store of its own, filed by map area and day — never by you or your device — so the same place and day is not asked twice.</li>
+    <li><strong>Routes.</strong> When you add road travel between two stops of a journey, the positions of those two stops are sent to our map server, which asks Geoapify, a routing service, for the road between them. Geoapify sees our server, not your phone.</li>
   </ul>
+  <p>Version 1.0 of the app used Mapbox for maps, place names and routes. If you still run it, that remains true until you update.</p>
 
   <h2>Purchases</h2>
   <p>All purchases are made through Apple. Apple processes the payment; Wayfarer never sees your payment details. What you own is recorded by Apple against your Apple&nbsp;ID and read on your device.</p>
 
   <h2>iCloud</h2>
-  <p>A few small settings — for example which map skins you chose — sync between your devices through your own iCloud account, using Apple's infrastructure. We never see them.</p>
+  <p>Which map skins you chose syncs between your devices through your own iCloud account, using Apple's infrastructure. We never see it.</p>
 
   <h2>Sharing</h2>
-  <p>Photos, frames and journeys leave your phone only when you share them, through the share sheet, to the people and apps you choose. A shared journey file contains the photos you put in it and the details you chose to show.</p>
+  <p>Photos, frames, films and journeys leave your phone only when you share them, through the share sheet, to the people and apps you choose. A shared journey file contains the photos you put in it and the details you chose to show.</p>
 
-  <h2>Hosted journals — coming</h2>
-  <p>Wayfarer will offer optional hosted journals at wayfarer.pics: publish a journey and share it as a page on the web. Hosting needs an account, because we would then hold your published pages for you. The app itself never requires one, and everything on this page about your photos and your device stays true either way. When hosting launches, this policy will gain a section that names exactly what an account holds and how deletion works.</p>
+  <h2>Publishing a journey to the web</h2>
+  <p>Publishing is optional and never automatic. You pick a finished journey, you read what is about to happen, and you confirm. Until you do that, nothing on this page changes for you.</p>
+  <ul>
+    <li><strong>Your web account.</strong> A page has to belong to someone, so publishing asks you to sign in with Apple. We receive and keep Apple's identifier for your account and your email address; Apple lets you hide your real address behind a relay address, and that works. We do not ask for your name. We keep your plan's level and end date, read from Apple's signed receipt, to know how many pages you may have. We use your email only to write to you about your pages or your account. It is never shown on a page or given to anyone.</li>
+    <li><strong>What a page holds.</strong> The photos of that journey, resized, with the hidden details inside each file removed. Your title, captions, tips, trip notes and byline. The place and position of each photo, the dates, and the route. If you publish "with details", also the time and weather of each stop. Anyone who has the link can see all of it, so think before you publish a journey that starts at home.</li>
+    <li><strong>Who can see it.</strong> People who have the link, and anyone they pass it to. A page is private in this sense: it is not listed anywhere, and search engines are told not to scan or index it. It is not secured: there is no password, and anyone the link reaches can open it. If you post the link on social media, everyone who can see that post can open the page, and that service may keep its own copy of the page's title and preview photo. Don't publish what you don't want the world to see. A page sets no cookies and carries no analytics or adverts.</li>
+    <li><strong>Review.</strong> We are told when a page first goes live and may look at it. Pages must follow the <a href="/rules">publishing rules</a>. A page that breaks them is taken down, and we keep a record of that against the account.</li>
+    <li><strong>Editing and deleting.</strong> You can edit a page's words, change its map skin, or delete it, from the app, at any time. A deleted page's photos and data are removed from our server at once. "Delete Web Account" in the app deletes every page, your email and the account itself, and withdraws the app's sign-in with Apple.</li>
+    <li><strong>If a plan ends.</strong> The journeys on your phone are not affected: they stay there, with their skin. Their pages on the web are hidden 30 days after the plan ends and deleted from the web after 90. Take a plan again before then and they return. If you move to a smaller plan, your newest pages stay live up to that plan's number; the others are hidden, not deleted, and you choose in the app which ones show. A page published on the free plan stays up for 30 days, is then hidden, and is deleted 60 days after that. Taking up a plan in that time brings it back.</li>
+    <li><strong>Reporting a page.</strong> Anyone viewing a page can report it. A report holds the reason, anything the reporter writes, and the reporter's email, which we confirm by a link. We keep reports for 180 days. To stop abuse of the form we keep a scrambled, one-day code made from the reporter's IP address, never the address itself.</li>
+  </ul>
+
+  <h2>Who works for us</h2>
+  <p>Cloudflare hosts the map and the published pages. Apple provides sign-in, place names and payments. Visual Crossing provides weather. Geoapify provides road routes. Resend delivers our email. Vercel hosts this website. Each receives only what is named above.</p>
 
   <h2>What we hold about you</h2>
-  <p>Nothing. Wayfarer keeps no user data. The one thing it runs on the web is the store of weather answers named above, filed by map area and day, with nothing in it that points to a person or a device. This website is a static page. If you email us, we will have your email — and we will only use it to reply.</p>
+  <p>If you have never published: nothing. If you have: your web account and your pages, as described above, until you delete them. The store of weather answers named above is filed by map area and day, with nothing in it that points to a person or a device. This website is a static page. If you email us, we will have your email — and we will only use it to reply.</p>
 
   <h2>Children</h2>
-  <p>Wayfarer is not directed at children and collects no data from anyone.</p>
+  <p>Wayfarer is not directed at children. You must be 16 or older to use it.</p>
 
   <h2>Changes</h2>
-  <p>If this policy changes, the new version will appear on this page with a new effective date. Since we hold nothing about you, changes can only concern what the app sends to make features work — and we will name them plainly.</p>
+  <p>If this policy changes, the new version will appear on this page with a new effective date, and a change that matters is named in the app's What's New.</p>
 
   <h2>Contact</h2>
-  <p>Questions about privacy: <a href="mailto:support@wayfarer.pics">support@wayfarer.pics</a></p>
+  <p>Questions about privacy, or a request about your data: <a href="mailto:support@wayfarer.pics">support@wayfarer.pics</a></p>
 
-  <div class="foot"><a href="/">wayfarer.pics</a> · <a href="/pricing.html">Pricing</a> · <a href="/terms.html">Terms</a> · <a href="/support.html">Support</a></div>
+  <div class="foot"><a href="/">wayfarer.pics</a> · <a href="/pricing.html">Pricing</a> · <a href="/terms.html">Terms</a> · <a href="/rules">Rules</a> · <a href="/support.html">Support</a></div>
 </div>
 <script>
 (function(){

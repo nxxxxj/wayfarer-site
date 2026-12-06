@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wayfarer - Travel Journal for Explorers</title>
-<meta name="description" content="Wayfarer turns your camera roll into a living map of everywhere you've been. Every photo matted and captioned, stitched into journeys. Your photos never leave your phone.">
+<meta name="description" content="Wayfarer turns your camera roll into a living map of everywhere you've been. Every photo matted and captioned, stitched into journeys you can publish to the web. Your photos never leave your phone unless you choose.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/media/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wayfarer">
 <meta property="og:title" content="Wayfarer - Travel Journal for Explorers">
-<meta property="og:description" content="Your camera roll, mapped. Every photo pinned where you took it, matted and captioned like a print, stitched into journeys. Your photos never leave your phone.">
+<meta property="og:description" content="Your camera roll, mapped. Every photo pinned where you took it, matted and captioned like a print, stitched into journeys. Your photos never leave your phone unless you choose.">
 <meta property="og:url" content="https://wayfarer.pics/">
 <meta property="og:image" content="https://wayfarer.pics/media/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -100,8 +100,12 @@
        -webkit-overflow-scrolling:touch;scrollbar-width:none;
        margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(24px,calc(50vw - 520px));scroll-padding-left:max(24px,calc(50vw - 520px))}
   .strip::-webkit-scrollbar{display:none}
-  .strip img{flex:0 0 auto;width:212px;height:auto;border-radius:16px;scroll-snap-align:start;
+  .strip figure{flex:0 0 auto;width:212px;margin:0;scroll-snap-align:start}
+  .strip img{display:block;width:100%;height:auto;border-radius:16px;
        box-shadow:0 18px 36px -16px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.08)}
+  .strip figcaption{padding:16px 2px 0}
+  .strip figcaption b{display:block;font-weight:600;font-size:16px;line-height:1.25}
+  .strip figcaption span{display:block;margin-top:4px;font-size:13px;line-height:1.4;opacity:.72}
 
   /* ---------- the route: a dashed line stop to stop, drawn as you scroll ---------- */
   body{position:relative}
@@ -128,6 +132,17 @@
   .plain{padding:0;margin:72px 0 0;display:flex;gap:24px;align-items:flex-start}
   .plain img{width:52px;height:52px;flex:0 0 auto;margin-top:2px}
   .plain p{margin:0;max-width:760px}
+  .plain h2{font-family:'Outfit',sans-serif;font-weight:600;font-size:20px;margin:0 0 8px}
+  .plain ul{margin:0 0 14px;padding-left:20px;max-width:760px}
+  .plain li{margin:0 0 4px}
+  .plain.plans{margin-top:48px}
+  /* the web page block: a browser window with the phone standing in front of it */
+  .pt .txt p + p{margin-top:12px}
+  .pt .txt p.more{font-weight:400}
+  .fig.web{display:block}
+  .fig.web img{width:100%;border-radius:0;box-shadow:none}
+  .pt p.store.soon{font-weight:400;color:var(--ink)}
+  .pt p.store.soon::before{content:"";display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--red);margin:0 12px -3px -30px}
   .foot{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--faint)}
   .foot a{color:var(--faint)}
   .foot small{display:block;margin-top:8px;font-size:12px}
@@ -154,8 +169,10 @@
     .pt:nth-child(even) .txt{order:0}
     .pt:nth-child(odd) .txt{justify-self:start}
     .fig img{width:min(260px,100%)}
+    .fig.web img{width:100%}
+    .pt p.store.soon::before{margin-left:0}
     .strip{padding-left:24px;scroll-padding-left:24px}
-    .strip img{width:176px}
+    .strip figure{width:176px}
     .pt.last{grid-template-rows:auto auto auto;row-gap:32px}
     .pt.last .txt{grid-column:1;grid-row:1}
     .pt.last .fig{grid-column:1;grid-row:2}
@@ -189,6 +206,7 @@
     <a href="/pricing.html">Pricing</a>
     <a href="/privacy.html">Privacy</a>
     <a href="/terms.html">Terms</a>
+    <a href="/rules">Rules</a>
     <a href="/support.html">Support</a>
   </nav>
 </div>
@@ -199,8 +217,8 @@
     <img class="map" src="media/tokyo-map-1600.webp"
          srcset="media/tokyo-map-1100.webp 1100w, media/tokyo-map-1600.webp 1600w, media/tokyo-map-2288.webp 2288w"
          sizes="(max-width:880px) 327vw, 100vw" width="2288" height="1402" alt="" fetchpriority="high">
-    <img class="ph" src="media/tokyo-phone.webp" width="492" height="1020"
-         alt="A phone showing a matted black-and-white photo of a wedding in Tokyo, 2017, pinned to Meiji Jingu on the map that continues behind the phone">
+    <img class="ph" src="media/hero-phone.webp" width="492" height="1020"
+         alt="A phone showing a matted black-and-white photo of a wedding in Tokyo, 2017, pinned to its place on the map of Tokyo">
   </div>
   </div>
   <div class="pitch">
@@ -213,7 +231,7 @@
     <div class="side right">
       <div class="txt">
         <div class="lede">Your camera roll, mapped.</div>
-        <p class="intro">Every photo you've taken, pinned where you took it. Matted and captioned like a print. Stitched into journeys you can play back, share and send.</p>
+        <p class="intro">Every photo you've taken, pinned where you took it. Matted and captioned like a print. Stitched into journeys you can play back, share, send and publish.</p>
       </div>
     </div>
   </div>
@@ -242,12 +260,26 @@
       </div>
     </div>
 
+    <div class="pt web">
+      <div class="txt">
+        <h2>Publish it, if you want to</h2>
+        <p>A finished journey can become a page on wayfarer.pics. The map moves from stop to stop, your photos land on it, your captions and tips beside them. It opens in any browser, on a phone or a desk, with no app needed.</p>
+        <p>The page is private: unlisted and hidden from search engines. It is not locked, so anyone who has the link can open it. Edit its words or change its skin and the link stays the same. Take it down whenever you like.</p>
+        <!-- SAMPLE PAGE: put the sample journey's link in the href below, then remove the comment marks around this paragraph
+        <p class="more"><a href="https://wayfarer.pics/j/SAMPLE" target="_blank" rel="noopener">Explore a sample journey</a></p>
+        -->
+      </div>
+      <div class="fig web">
+        <img src="media/publish.webp" width="1200" height="716" loading="lazy" decoding="async" alt="A published journey open on a laptop and on a phone: a matted photo of tea hills at Munnar, India, 2017, on a relief map with the route dotted in red, the time and weather beneath">
+      </div>
+    </div>
+
     <div class="pt">
       <div class="txt">
         <h2>Tap a dot, rediscover a place</h2>
         <p>Every dot on the map is somewhere you've been. Tap it for your photos from there, by year. Zoom in and the dots split into the places within.</p>
       </div>
-      <div class="fig wide"><img src="media/home.webp" width="660" height="435" loading="lazy" decoding="async" alt="Wayfarer&#39;s home map: a dot for every place photographed, the photos from one place above it, and a rail of the year and its months"></div>
+      <div class="fig wide"><img src="media/home-map.webp" width="880" height="581" loading="lazy" decoding="async" alt="Wayfarer&#39;s home map of the world: a dot for every part of it photographed, a row of photos from the chosen one above, and a rail of years"></div>
     </div>
 
     <div class="pt">
@@ -255,39 +287,44 @@
         <h2>Every photo, matted</h2>
         <p>Place, country, year, in handwriting. Add a line of your own underneath, and a tip for the place: the thing worth knowing before you go.</p>
       </div>
-      <div class="fig"><img src="media/spiti.webp" width="660" height="1435" loading="lazy" decoding="async" alt="A matted photo of a river valley in Spiti on a terrain map, stamped Chhatru, India, 2018, with a handwritten line beneath"></div>
+      <div class="fig"><img src="media/matted.webp" width="660" height="1435" loading="lazy" decoding="async" alt="A matted photo of a river valley in Spiti on a terrain map, stamped Chhatru, India, 2018, with a handwritten line beneath"></div>
     </div>
 
     <div class="pt">
       <div class="txt">
         <h2>Tips, pinned to the spot</h2>
-        <p>Write what you wish you'd known before you went: the hour, the entrance, the stall worth the queue. The tip stays on the spot where you stood, not the city, and travels with the photo into every journey you stitch.</p>
+        <p>Write what you wish you'd known before you went: the hour, the entrance, the stall worth the queue. The tip stays on the spot where you stood, not the city, and travels with the photo into every journey you stitch and every page you publish.</p>
       </div>
-      <div class="fig"><img src="media/rome.webp" width="660" height="1435" loading="lazy" decoding="async" alt="A matted photo of the Arch of Constantine in Rome, 2011, with three tips written beneath it"></div>
+      <div class="fig"><img src="media/tips.webp" width="660" height="1435" loading="lazy" decoding="async" alt="A matted photo of the Arch of Constantine in Rome, 2011, with three tips written beneath it"></div>
     </div>
 
     <div class="pt">
       <div class="txt">
         <h2>Share it your way</h2>
-        <p>The photo, the frame with its map, a post or a story cut for Instagram, a journey as a film, or the journey itself to a friend with Wayfarer.</p>
+        <p>The photo, the frame with its map, a post or a story cut for Instagram, a journey as a film, a page on the web, or the journey itself to a friend with Wayfarer.</p>
       </div>
-      <div class="fig"><img src="media/revelstoke.webp" width="660" height="1435" loading="lazy" decoding="async" alt="A matted photo of mountains at Revelstoke, Canada, with the share choices beneath: photo, frame, post, story"></div>
+      <div class="fig"><img src="media/share.webp" width="660" height="1435" loading="lazy" decoding="async" alt="A matted photo of a sunset over Cowichan Lake at Youbou, Canada, 2023, with the share choices beneath: photo, frame, post, story"></div>
     </div>
 
     <div class="pt skins">
       <div class="txt">
-        <h2>Map skins</h2>
-        <p>Each skin changes the map, the matte, the type and everything you share. Free to wear in the app.</p>
+        <h2>Thirteen map skins</h2>
+        <p>Each skin changes the map, the matte, the type and everything you share, web pages included. Three are new: Memory, Cyberfunk and Pirate. Place names appear in your phone's language. Every skin is free to wear in the app.</p>
       </div>
-      <div class="strip" aria-label="The same photo of Himeji Castle in eight map skins">
-        <img src="media/himeji1.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017 — skin one">
-        <img src="media/himeji2.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017 — skin two">
-        <img src="media/himeji3.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017 — skin three">
-        <img src="media/himeji4.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017 — skin four">
-        <img src="media/himeji5.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017 — skin five">
-        <img src="media/himeji6.webp" width="480" height="1043" loading="lazy" decoding="async" alt="Himeji, Japan, 2017 — skin six">
-        <img src="media/himeji7.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017 — skin seven">
-        <img src="media/himeji8.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017 — skin eight">
+      <div class="strip" aria-label="The same photo of Himeji Castle in the thirteen map skins">
+        <figure><img src="media/skin-atlas.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Atlas skin"><figcaption><b>Atlas</b><span>Cream land, blue sea. The atlas you grew up with.</span></figcaption></figure>
+        <figure><img src="media/skin-blueprint.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Blueprint skin"><figcaption><b>Blueprint</b><span>Blue paper, white lines. Geography as an architect&#39;s draft.</span></figcaption></figure>
+        <figure><img src="media/skin-cyberfunk.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Cyberfunk skin"><figcaption><b>Cyberfunk</b><span>Neon lights, the future is now.</span></figcaption></figure>
+        <figure><img src="media/skin-fadedglory.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Faded Glory skin"><figcaption><b>Faded Glory</b><span>Pale seas, bleached lands. The map that aged well.</span></figcaption></figure>
+        <figure><img src="media/skin-graphite.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Graphite skin"><figcaption><b>Graphite</b><span>Charcoal lands. Black waters.</span></figcaption></figure>
+        <figure><img src="media/skin-halftone.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Halftone Print skin"><figcaption><b>Halftone Print</b><span>Newsprint dots and red ink. Your trip, front page.</span></figcaption></figure>
+        <figure><img src="media/skin-linearblues.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Linear Blues skin"><figcaption><b>Linear Blues</b><span>Graph paper rules, for sand and blues.</span></figcaption></figure>
+        <figure><img src="media/skin-memory.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Memory skin"><figcaption><b>Memory</b><span>White land, pale blue water. The map, half remembered.</span></figcaption></figure>
+        <figure><img src="media/skin-nightshade.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Night Shade skin"><figcaption><b>Night Shade</b><span>Black ground, grey roads. The map barely whispers.</span></figcaption></figure>
+        <figure><img src="media/skin-outdoors.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Outdoors skin"><figcaption><b>Outdoors</b><span>Feel the landscape come alive on your screen. It&#39;s the great outdoors.</span></figcaption></figure>
+        <figure><img src="media/skin-pirate.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Pirate skin"><figcaption><b>Pirate</b><span>Old ink on parchment. X marks the spot.</span></figcaption></figure>
+        <figure><img src="media/skin-rockface.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Rock Face skin"><figcaption><b>Rock Face</b><span>Sand, sage and shadow. Every ridge in relief.</span></figcaption></figure>
+        <figure><img src="media/skin-stark.webp" width="480" height="1044" loading="lazy" decoding="async" alt="Himeji, Japan, 2017, in the Stark skin"><figcaption><b>Stark</b><span>Black seas, white lands. Discover more with every zoom.</span></figcaption></figure>
       </div>
     </div>
 
@@ -296,8 +333,11 @@
         <h2>What surrounded the moment</h2>
         <p>Date, time, weather, temperature and elevation, read from the photo and the weather of that day.</p>
       </div>
-      <div class="fig"><img src="media/lisbon.webp" width="660" height="1435" loading="lazy" decoding="async" alt="A matted photo of a tram in Lisbon, 2023, with its date, time, temperature, conditions, elevation and compass heading beneath"></div>
+      <div class="fig"><img src="media/moment.webp" width="660" height="1435" loading="lazy" decoding="async" alt="A matted photo of a tram in Lisbon, 2023, with its date, time, temperature, conditions, elevation and compass heading beneath"></div>
+      <!-- APP STORE: while Wayfarer is between versions the badge is not a link. The day 1.0.5 is on sale, remove the "soon" line and the comment marks around the badge line.
       <p class="store"><a href="https://apps.apple.com/app/wayfarer-travel-journal/id6802764600" target="_blank" rel="noopener"><img src="media/appstore-badge.png" alt="Download on the App Store" height="54"></a></p>
+      -->
+      <p class="store soon">Back on the App Store soon, with a new map and journeys on the web.</p>
     </div>
 
   </div>
@@ -306,12 +346,30 @@
 <div class="tail">
   <div class="plain">
     <img src="media/seal.png" alt="" width="52" height="52">
-    <p>Private by design. Your photos never leave your phone unless you choose to share them. No uploads, no sign-up. Give Wayfarer your whole camera roll, or only the photos you pick.</p>
+    <div>
+      <h2>Private by design</h2>
+      <ul>
+        <li>Your photos stay on your phone unless you choose to share or publish them.</li>
+        <li>No account to use Wayfarer. You sign in only if you choose to publish a page.</li>
+        <li>It never asks for your location. Your map comes from where your photos were taken.</li>
+        <li>It never asks for your contacts.</li>
+        <li>No ads and no trackers.</li>
+      </ul>
+      <p>Give Wayfarer your whole camera roll, or only the photos you pick. If you never publish to the web, everything stays private. More in the <a href="/privacy.html">privacy policy</a>.</p>
+    </div>
+  </div>
+
+  <div class="plain plans">
+    <img src="media/seal.png" alt="" width="52" height="52">
+    <div>
+      <h2>Free, and four plans</h2>
+      <p>Wayfarer is free to use: your whole camera roll on the map, journeys stitched and played back, and one page on the web for 30 days. A plan, by the year, takes the seal off what you share and publish, keeps your pages up, and lifts the limits. <a href="/pricing.html">See the plans</a>.</p>
+    </div>
   </div>
 
   <div class="foot">
-    <a href="/pricing.html">Pricing</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/support.html">Support</a>
-    <small>Maps <a href="https://mapbox.com" target="_blank" rel="noopener">©Mapbox</a> <a href="https://openstreetmap.org" target="_blank" rel="noopener">©OpenStreetMap</a> · Weather <a href="https://visualcrossing.com" target="_blank" rel="noopener">©Visual Crossing</a></small>
+    <a href="/pricing.html">Pricing</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/rules">Rules</a> · <a href="/support.html">Support</a>
+    <small>Maps <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">©OpenStreetMap</a> · Weather <a href="https://visualcrossing.com" target="_blank" rel="noopener">©Visual Crossing</a> · Routes powered by <a href="https://www.geoapify.com" target="_blank" rel="noopener">Geoapify</a></small>
   </div>
 </div>
 
