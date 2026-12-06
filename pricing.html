@@ -41,9 +41,10 @@
   td:first-child,th:first-child{text-align:left;width:28%}
   tbody tr:not(.sec) td:first-child{color:#6D6452;font-weight:500;font-size:14px}
   thead th{border-bottom:2px solid var(--line)}
-  thead .plan{font-family:'Outfit',sans-serif;font-weight:600;font-size:17px;display:block}
-  thead .sub{font-weight:400}
-  thead .price{display:block;font-weight:400;font-size:14px;color:var(--faint);margin-top:2px}
+  thead th:not(:first-child){width:14.4%}
+  thead .plan{font-family:'Outfit',sans-serif;font-weight:600;font-size:17px;line-height:1.25;display:block}
+  thead .plan span{display:block}
+  thead .price{display:block;font-weight:400;font-size:14px;color:var(--faint);margin-top:6px;white-space:nowrap}
   thead .us{display:block;font-weight:300;font-size:12px;color:var(--faint)}
   tbody tr:last-child td{border-bottom:none}
   .sec td{background:rgba(0,0,0,.035);font-weight:600;text-align:left;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:8px 12px}
@@ -122,11 +123,11 @@
     <thead>
       <tr>
         <th></th>
-        <th><span class="plan">Free</span><span class="plan sub">Graphite</span><span class="price" id="p0">0</span></th>
-        <th><span class="plan">One Map Skin</span><span class="price"><span id="p1">—</span> a year</span></th>
-        <th><span class="plan">Four Map Skins</span><span class="price"><span id="p4">—</span> a year</span></th>
-        <th><span class="plan">Eight Map Skins</span><span class="price"><span id="p8">—</span> a year</span></th>
-        <th><span class="plan">All Map Skins</span><span class="price"><span id="pA">—</span> a year</span></th>
+        <th><span class="plan" data-name="Free"><span>Free</span> <span>Graphite</span> <span>Skin</span></span><span class="price"><span id="p0">0</span></span></th>
+        <th><span class="plan"><span>One</span> <span>Map</span> <span>Skin</span></span><span class="price"><span id="p1">—</span>/yr</span></th>
+        <th><span class="plan"><span>Four</span> <span>Map</span> <span>Skins</span></span><span class="price"><span id="p4">—</span>/yr</span></th>
+        <th><span class="plan"><span>Eight</span> <span>Map</span> <span>Skins</span></span><span class="price"><span id="p8">—</span>/yr</span></th>
+        <th><span class="plan"><span>All</span> <span>Map</span> <span>Skins</span></span><span class="price"><span id="pA">—</span>/yr</span></th>
       </tr>
     </thead>
     <tbody>
@@ -233,7 +234,7 @@ var WF={"tz":{"Asia/Dubai":"AE","Asia/Kabul":"AF","America/Antigua":"AG","Americ
   var table=document.querySelector('table'),A=document.getElementById('pickA'),B=document.getElementById('pickB'),rows=document.getElementById('cmpRows');
   if(!table||!A)return;
   var heads=[].slice.call(table.querySelectorAll('thead th')).slice(1);
-  var names=heads.map(function(h){return h.querySelector('.plan').textContent;});
+  var names=heads.map(function(h){var p=h.querySelector('.plan');return p.getAttribute('data-name')||p.textContent;});
   function prices(){return heads.map(function(h){var p=h.querySelector('.price');return p?p.textContent.replace(/\s+/g,' ').trim():'';});}
   names.forEach(function(n,i){A.add(new Option(n,i));B.add(new Option(n,i));});
   A.value=0;B.value=2;
