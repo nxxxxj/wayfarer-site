@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Made With — Wayfarer</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/media/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff" href="media/astrella.woff" crossorigin>
+<style>
+  @font-face{font-family:'Astrella';src:url(media/astrella.woff) format('woff'),url(media/astrella.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+  :root{
+    --paper:#FFFFFF; --ink:#191919; --faint:#8A8172; --line:#E2DED6; --red:#D6392F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Outfit',sans-serif;font-weight:300;
+       font-size:17px;line-height:1.65;}
+  .wrap{max-width:640px;margin:0 auto;padding:64px 24px 96px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand a{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;border:0}
+  .seal{width:64px;height:64px;flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+  .mark{font-family:'Astrella','Abril Fatface',serif;font-size:45px;line-height:1;letter-spacing:0;transform:translateY(-2px)}
+  .brand a{gap:18px}
+  @media (max-width:880px){.seal{width:54px;height:54px}.mark{font-size:36px}}
+  h1{font-family:'Astrella','Abril Fatface',serif;font-size:34px;font-weight:400;margin:56px 0 8px}
+  .date{color:var(--faint);font-size:14px;margin-bottom:28px}
+  h2{font-family:'Outfit',sans-serif;font-weight:600;font-size:18px;margin:34px 0 8px}
+  p{margin:0 0 16px}
+  ul{margin:0 0 16px 20px}
+  li{margin-bottom:8px}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid var(--line)}
+  a:hover{border-bottom-color:var(--red)}
+  .plain{background:#F7F5F1;border:1px solid var(--line);padding:18px 20px;margin:24px 0 8px}
+  .made{list-style:none;margin:0 0 16px 0}
+  .made li{display:flex;gap:16px;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+  .made li b{font-weight:400}
+  .made li span{color:var(--faint);font-size:15px;text-align:right;flex:0 1 58%}
+  .foot{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--faint)}
+  .foot a{color:var(--faint)}
+
+  /* ---------- menu ---------- */
+  .menu{position:fixed;top:0;right:0;z-index:50}
+  .menu button{width:52px;height:52px;border:0;border-radius:0;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .menu button span{position:relative;display:block;width:20px;height:2px;background:var(--ink);transition:background .15s}
+  .menu button span::before,.menu button span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:transform .2s}
+  .menu button span::before{top:-6px}.menu button span::after{top:6px}
+  .menu.open button span{background:transparent}
+  .menu.open button span::before{transform:translateY(6px) rotate(45deg)}
+  .menu.open button span::after{transform:translateY(-6px) rotate(-45deg)}
+  .menu nav{display:none;position:absolute;top:52px;right:0;min-width:220px;background:#fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.06);padding:8px 0}
+  .menu.open nav{display:block}
+  .menu nav a{display:flex;align-items:center;gap:12px;padding:11px 22px;font-size:18px;font-weight:400;color:var(--ink);border:0;white-space:nowrap}
+  .menu nav a::before{content:"";width:9px;height:9px;border-radius:50%;background:transparent;flex:0 0 auto}
+  .menu nav a.here::before{background:var(--red)}
+  .menu nav a:hover{background:#F7F5F1}
+  .menu.open button{background:#F7F5F1}
+</style>
+</head>
+<body>
+<div class="menu" id="menu">
+  <button type="button" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+  <nav id="siteNav" aria-label="Pages">
+    <a href="/">Home</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/rules">Rules</a>
+    <a href="/support.html">Support</a>
+  </nav>
+</div>
+<div class="wrap">
+  <div class="brand"><a href="/"><img class="seal" src="media/seal.png" alt="" width="64" height="64"><span class="mark">Wayfarer</span></a></div>
+
+  <h1>Made With</h1>
+  <div class="date">The tools behind Wayfarer.</div>
+
+  <p>Wayfarer stands on the work of many others. These are the tools and services it is made with, and what each one does.</p>
+
+  <h2>Maps</h2>
+  <ul class="made">
+    <li><a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a><span>the map data, made by its contributors</span></li>
+    <li><a href="https://openmaptiles.org/" rel="noopener">OpenMapTiles</a><span>how the map data is organised</span></li>
+    <li><a href="https://mapterhorn.com/attribution" rel="noopener">Mapterhorn</a><span>the terrain</span></li>
+    <li><a href="https://maplibre.org/" rel="noopener">MapLibre</a><span>draws the map</span></li>
+    <li><a href="https://protomaps.com/" rel="noopener">Protomaps</a><span>how the world map is stored</span></li>
+    <li><a href="https://github.com/onthegomap/planetiler" rel="noopener">Planetiler</a><span>builds the world map</span></li>
+  </ul>
+
+  <h2>Information</h2>
+  <ul class="made">
+    <li><a href="https://www.apple.com/" rel="noopener">Apple</a><span>place names, sign-in and payments</span></li>
+    <li><a href="https://www.visualcrossing.com/" rel="noopener">Visual Crossing</a><span>the weather</span></li>
+    <li><a href="https://www.geoapify.com/" rel="noopener">Geoapify</a><span>road routes</span></li>
+  </ul>
+
+  <h2>Storage and servers</h2>
+  <ul class="made">
+    <li><a href="https://www.cloudflare.com/" rel="noopener">Cloudflare</a><span>holds and serves the maps and the pages people publish</span></li>
+    <li><a href="https://vercel.com/" rel="noopener">Vercel</a><span>hosts this website</span></li>
+    <li><a href="https://resend.com/" rel="noopener">Resend</a><span>sends our mail</span></li>
+  </ul>
+
+  <h2>The app</h2>
+  <ul class="made">
+    <li><a href="https://reactnative.dev/" rel="noopener">React Native</a><span>the app’s framework</span></li>
+    <li><a href="https://www.swift.org/" rel="noopener">Swift</a><span>the engine</span></li>
+  </ul>
+
+  <h2>Type</h2>
+  <ul class="made">
+    <li><b>Astrella</b><span>the Wayfarer name</span></li>
+    <li><b>Outfit</b><span>the app and this website</span></li>
+    <li><b>Playwrite CU</b><span>handwriting in the app</span></li>
+    <li><b>Barlow, Noto Sans, Nunito, Patrick Hand, PT Sans Narrow, PT Serif, Raleway, Roboto, Source Code Pro, Source Sans 3</b><span>the lettering on the maps</span></li>
+  </ul>
+
+  <p>The licence texts are inside the app: open the menu, choose Made With, then The Licences.</p>
+
+  <div class="foot"><a href="/">wayfarer.pics</a> · <a href="/pricing.html">Pricing</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/rules">Rules</a></div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('menu'),b=m.querySelector('button'),here=location.pathname.replace(/\/index\.html$/,'/');
+  m.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.classList.add('here');});
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});
+  document.addEventListener('click',function(e){if(!m.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
+</body>
+</html>
